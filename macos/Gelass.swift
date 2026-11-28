@@ -149,7 +149,14 @@ enum Icons {
 
     static func icon(_ path: String, onUpdate: @escaping () -> Void) -> NSImage {
         if let c = cache[path] { return c }
-        let base = NSWorkspace.shared.icon(forFile: path)
+        var base = NSWorkspace.shared.icon(forFile: path)
+        // символьная ссылка: значок той программы или файла, на который она указывает, со стрелкой — как в Finder
+        if let target = try? FileManager.default.destinationOfSymbolicLink(atPath: path) {
+            let full = target.hasPrefix("/") ? target : (path as NSString).deletingLastPathComponent + "/" + target
+            if FileManager.default.fileExists(atPath: full) { base = withAliasBadge(NSWorkspace.shared.icon(forFile: full)) }
+            cache[path] = base
+            return base
+        }
         cache[path] = base
         if !pending.contains(path), Store.exists(path) {
             pending.insert(path)
@@ -170,6 +177,17 @@ enum Icons {
     }
 
     static func forget(_ path: String) { cache[path] = nil; pending.remove(path) }
+
+    static func withAliasBadge(_ icon: NSImage) -> NSImage {
+        let badge = NSWorkspace.shared.icon(forFileType: NSFileTypeForHFSTypeCode(OSType(kAliasBadgeIcon)))
+        let size = NSSize(width: 128, height: 128)
+        let out = NSImage(size: size)
+        out.lockFocus()
+        icon.draw(in: NSRect(origin: .zero, size: size))
+        badge.draw(in: NSRect(origin: .zero, size: size))
+        out.unlockFocus()
+        return out
+    }
 }
 
 // MARK: - Drawing helpers
