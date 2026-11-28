@@ -1,0 +1,7 @@
+*/dist/
+macos/build/
+windows/installer/Gelass.exe
+windows/installer/app.ico
+linux/gelass.png
+__pycache__/
+*.pyc

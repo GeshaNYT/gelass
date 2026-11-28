@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Gelass
+GenericName=Desktop folders
+GenericName[ru]=Папки на рабочем столе
+Comment=Glass folders on your desktop, just like on a phone
+Comment[ru]=Стеклянные папки на рабочем столе — как на телефоне
+Exec=gelass
+Icon=gelass
+Terminal=false
+Categories=Utility;GTK;
+Keywords=folder;desktop;glass;organize;папка;рабочий стол;
+StartupNotify=false
+Actions=new-folder;
+
+[Desktop Action new-folder]
+Name=New folder
+Name[ru]=Новая папка
+Exec=gelass --new

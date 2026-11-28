@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>Gelass</string>
+	<key>CFBundleDisplayName</key><string>Gelass</string>
+	<key>CFBundleIdentifier</key><string>com.geshan.gelass</string>
+	<key>CFBundleExecutable</key><string>Gelass</string>
+	<key>CFBundleIconFile</key><string>Gelass</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
+	<key>CFBundleVersion</key><string>__VERSION__</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleLocalizations</key><array><string>en</string><string>ru</string></array>
+	<key>LSMinimumSystemVersion</key><string>11.0</string>
+	<key>LSUIElement</key><true/>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSHumanReadableCopyright</key><string>© 2026 Geshan Corporation</string>
+	<key>NSDesktopFolderUsageDescription</key><string>Gelass moves icons from your desktop into its folders and puts them back.</string>
+	<key>NSDocumentsFolderUsageDescription</key><string>Gelass shows files you add from your Documents folder.</string>
+	<key>NSDownloadsFolderUsageDescription</key><string>Gelass shows files you add from your Downloads folder.</string>
+</dict>
+</plist>
