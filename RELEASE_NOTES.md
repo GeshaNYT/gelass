@@ -15,13 +15,15 @@ Translucent glass folders that live right on your desktop, just like on a phone.
 | System | File |
 |---|---|
 | Windows 10 / 11 | `Gelass-1.0.0.exe` |
-| macOS 11 or later (Apple Silicon and Intel) | `Gelass-1.0.0.dmg` |
-| Ubuntu, Linux Mint, Debian | `Gelass-1.0.0.deb` |
+| macOS 11+ — Apple Silicon (M1–M4) | `Gelass-1.0.0-arm64.dmg` |
+| macOS 11+ — Intel | `Gelass-1.0.0-x64.dmg` |
+| Linux (most distributions) | `Gelass-1.0.0-x86_64.AppImage` |
+| Debian / Ubuntu / Linux Mint | `Gelass-1.0.0-amd64.deb` |
 
 **First launch** (the app is free and not signed with a paid certificate)
 - **Windows:** "Windows protected your PC" → **More info** → **Run anyway**.
 - **macOS:** open the .dmg and drag Gelass to Applications. On first launch macOS will say it can't verify the developer: open **System Settings → Privacy & Security** and click **Open Anyway**. If it says the app is "damaged", run in Terminal: `xattr -cr /Applications/Gelass.app`
-- **Linux:** `sudo apt install ./Gelass-1.0.0.deb`, then find Gelass in the app menu. Works best on X11 (Linux Mint, Ubuntu on Xorg, XFCE).
+- **Linux:** AppImage: `chmod +x Gelass-1.0.0-x86_64.AppImage` and run it. Debian/Ubuntu/Mint: `sudo apt install ./Gelass-1.0.0-amd64.deb`, then find Gelass in the app menu. Works best on X11 (Linux Mint, Ubuntu on Xorg, XFCE).
 
 ---
 
@@ -42,12 +44,14 @@ Translucent glass folders that live right on your desktop, just like on a phone.
 | Система | Файл |
 |---|---|
 | Windows 10 / 11 | `Gelass-1.0.0.exe` |
-| macOS 11 и новее (Apple Silicon и Intel) | `Gelass-1.0.0.dmg` |
-| Ubuntu, Linux Mint, Debian | `Gelass-1.0.0.deb` |
+| macOS 11+ — Apple Silicon (M1–M4) | `Gelass-1.0.0-arm64.dmg` |
+| macOS 11+ — Intel | `Gelass-1.0.0-x64.dmg` |
+| Linux (большинство дистрибутивов) | `Gelass-1.0.0-x86_64.AppImage` |
+| Debian / Ubuntu / Linux Mint | `Gelass-1.0.0-amd64.deb` |
 
 **Первый запуск** (программа бесплатная и не подписана платным сертификатом)
 - **Windows:** «Windows защитила ваш компьютер» → **Подробнее** → **Выполнить в любом случае**.
 - **macOS:** откройте .dmg и перетащите Gelass в «Программы». При первом запуске macOS скажет, что не может проверить разработчика: откройте **Системные настройки → Конфиденциальность и безопасность** и нажмите **Всё равно открыть**. Если пишет, что приложение «повреждено», выполните в Терминале: `xattr -cr /Applications/Gelass.app`
-- **Linux:** `sudo apt install ./Gelass-1.0.0.deb`, затем найдите Gelass в меню приложений. Лучше всего работает в X11 (Linux Mint, Ubuntu с Xorg, XFCE).
+- **Linux:** AppImage: `chmod +x Gelass-1.0.0-x86_64.AppImage` и запустите. Debian/Ubuntu/Mint: `sudo apt install ./Gelass-1.0.0-amd64.deb`, затем найдите Gelass в меню приложений. Лучше всего работает в X11 (Linux Mint, Ubuntu с Xorg, XFCE).
 
 © 2026 Geshan Corporation

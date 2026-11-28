@@ -1431,9 +1431,9 @@ class GelassApp(Gtk.Application):
         try:
             if self.data["settings"]["autostart"]:
                 os.makedirs(os.path.dirname(AUTOSTART_FILE), exist_ok=True)
-                exe = shutil.which("gelass") or os.path.abspath(sys.argv[0])
+                exe = os.environ.get("GELASS_EXEC") or shutil.which("gelass") or os.path.abspath(sys.argv[0])
                 with open(AUTOSTART_FILE, "w", encoding="utf-8") as f:
-                    f.write("[Desktop Entry]\nType=Application\nName=Gelass\nExec=%s --autostart\nIcon=gelass\n"
+                    f.write("[Desktop Entry]\nType=Application\nName=Gelass\nExec=\"%s\" --autostart\nIcon=gelass\n"
                             "X-GNOME-Autostart-enabled=true\nNoDisplay=true\n" % exe)
             elif os.path.exists(AUTOSTART_FILE):
                 os.remove(AUTOSTART_FILE)

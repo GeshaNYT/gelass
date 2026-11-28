@@ -44,8 +44,8 @@ jobs:
         run: ./macos/build.sh
       - name: Check the app
         run: |
-          APP=macos/build/Gelass.app
-          lipo -info $APP/Contents/MacOS/Gelass
+          APP=macos/build/$(uname -m | sed 's/x86_64/x64/')/Gelass.app
+          lipo -info macos/build/arm64/Gelass.app/Contents/MacOS/Gelass macos/build/x64/Gelass.app/Contents/MacOS/Gelass
           codesign --verify --verbose $APP
           plutil -p $APP/Contents/Info.plist | grep -E "Version|Identifier|LSUIElement"
           # запускаем на настоящем маке: программа должна стартовать и создать свои настройки
@@ -85,10 +85,19 @@ jobs:
           test -f "$HOME/.config/gelass/data.json"
       - name: Build .deb
         run: ./linux/build-deb.sh
+      - name: Build AppImage
+        run: ./linux/build-appimage.sh
+      - name: Check the AppImage starts
+        run: |
+          export HOME=$(mktemp -d); unset XDG_CONFIG_HOME XDG_DATA_HOME
+          timeout 10 xvfb-run -a dbus-run-session linux/dist/*.AppImage --appimage-extract-and-run --autostart || [ $? -eq 124 ]
+          test -f "$HOME/.config/gelass/data.json" && cat "$HOME/.config/autostart/gelass.desktop"
       - uses: actions/upload-artifact@v4
         with:
           name: Gelass-Linux
-          path: linux/dist/*.deb
+          path: |
+            linux/dist/*.deb
+            linux/dist/*.AppImage
           if-no-files-found: error
 
   release:

@@ -15,8 +15,9 @@ Drag an icon from the desktop onto a glass folder and it moves inside. Click the
 | System | File | How to install |
 |---|---|---|
 | Windows 10 / 11 | `Gelass-<version>.exe` | Run the installer |
-| macOS 11+ (Apple Silicon and Intel) | `Gelass-<version>.dmg` | Open it and drag Gelass to Applications |
-| Ubuntu, Linux Mint, Debian | `Gelass-<version>.deb` | `sudo apt install ./Gelass-<version>.deb` |
+| macOS 11+ (Apple Silicon / Intel) | `Gelass-<version>-arm64.dmg` / `-x64.dmg` | Open it and drag Gelass to Applications |
+| Linux | `Gelass-<version>-x86_64.AppImage` | `chmod +x` and run |
+| Debian / Ubuntu / Mint | `Gelass-<version>-amd64.deb` | `sudo apt install ./Gelass-…deb` |
 
 **The app isn't signed with a paid certificate**, so on first launch:
 
@@ -32,8 +33,9 @@ Drag an icon from the desktop onto a glass folder and it moves inside. Click the
 | Система | Файл | Как поставить |
 |---|---|---|
 | Windows 10 / 11 | `Gelass-<версия>.exe` | Запустить установщик |
-| macOS 11+ (Apple Silicon и Intel) | `Gelass-<версия>.dmg` | Открыть и перетащить Gelass в «Программы» |
-| Ubuntu, Linux Mint, Debian | `Gelass-<версия>.deb` | `sudo apt install ./Gelass-<версия>.deb` |
+| macOS 11+ (Apple Silicon / Intel) | `Gelass-<версия>-arm64.dmg` / `-x64.dmg` | Открыть и перетащить Gelass в «Программы» |
+| Linux | `Gelass-<версия>-x86_64.AppImage` | `chmod +x` и запустить |
+| Debian / Ubuntu / Mint | `Gelass-<версия>-amd64.deb` | `sudo apt install ./Gelass-…deb` |
 
 **Программа не подписана платным сертификатом**, поэтому при первом запуске:
 
@@ -49,7 +51,7 @@ GitHub Actions builds everything: **Actions → Build → Run workflow**, or pus
 | Folder | What | Built with |
 |---|---|---|
 | `windows/` | C# / WinForms (.NET Framework 4.8) + NSIS installer | `windows/build.sh` (Mono + NSIS) |
-| `macos/` | Swift / AppKit, universal app in a .dmg | `macos/build.sh` (Xcode tools) |
-| `linux/` | Python 3 + GTK 3, .deb package | `linux/build-deb.sh` |
+| `macos/` | Swift / AppKit, .dmg for Apple Silicon and Intel | `macos/build.sh` (Xcode tools) |
+| `linux/` | Python 3 + GTK 3, AppImage and .deb | `linux/build-appimage.sh`, `linux/build-deb.sh` |
 
 © 2026 Geshan Corporation

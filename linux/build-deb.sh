@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds dist/Gelass-<version>.deb (Debian, Ubuntu, Linux Mint and their relatives)
+# Builds dist/Gelass-<version>-amd64.deb (Debian, Ubuntu, Linux Mint and their relatives)
 set -e
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' gelass.py)
@@ -20,7 +20,7 @@ Package: gelass
 Version: $VERSION
 Section: utils
 Priority: optional
-Architecture: all
+Architecture: amd64
 Depends: python3 (>= 3.8), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0
 Recommends: gir1.2-ayatanaappindicator3-0.1
 Installed-Size: $SIZE
@@ -39,6 +39,6 @@ exit 0
 POST
 chmod 755 "$ROOT/DEBIAN/postinst"
 mkdir -p dist
-dpkg-deb --root-owner-group --build "$ROOT" "dist/Gelass-$VERSION.deb"
+dpkg-deb --root-owner-group --build "$ROOT" "dist/Gelass-$VERSION-amd64.deb"
 rm -rf "$ROOT"
-echo "dist/Gelass-$VERSION.deb"
+echo "dist/Gelass-$VERSION-amd64.deb"
