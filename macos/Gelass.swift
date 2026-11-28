@@ -892,6 +892,15 @@ final class App: NSObject, NSApplicationDelegate {
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(spaceChanged), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
         if first || !launchedAtLogin() { showMain() }
+        // проверка при сборке: кладём файлы со стола в первую папку и открываем её
+        if ProcessInfo.processInfo.environment["GELASS_SELFTEST"] == "1", let f = data.folders.first {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                self.main?.window.orderOut(nil)
+                let names = (try? FileManager.default.contentsOfDirectory(atPath: Store.desktop.path)) ?? []
+                self.addPaths(f, names.filter { !$0.hasPrefix(".") }.map { Store.desktop.appendingPathComponent($0).path }, index: -1)
+                self.openFolder(f)
+            }
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

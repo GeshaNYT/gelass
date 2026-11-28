@@ -41,13 +41,17 @@ jobs:
           codesign --verify --verbose $APP
           plutil -p $APP/Contents/Info.plist | grep -E "Version|Identifier|LSUIElement"
           # запускаем на настоящем маке: программа должна стартовать и создать свои настройки
-          $APP/Contents/MacOS/Gelass > /tmp/gelass.log 2>&1 &
+          mkdir -p ~/Desktop && echo note > ~/Desktop/Notes.txt && cp -R /System/Applications/Calculator.app ~/Desktop/ && mkdir ~/Desktop/Photos
+          ln -s /System/Applications/Safari.app ~/Desktop/Safari
+          GELASS_SELFTEST=1 $APP/Contents/MacOS/Gelass > /tmp/gelass.log 2>&1 &
           PID=$!
           sleep 12
           screencapture -x /tmp/screen.png || true
           sips -Z 1100 -s format jpeg -s formatOptions 70 /tmp/screen.png --out /tmp/screen.jpg >/dev/null 2>&1 || true
           echo "SCREEN-BEGIN"; base64 -i /tmp/screen.jpg | fold -w 180 | sed 's/^/SCR:/' || true; echo "SCREEN-END"
           kill -0 $PID && echo "Gelass is running"
+          echo "Desktop now:"; ls ~/Desktop
+          echo "Inside Gelass:"; ls "$HOME/Library/Application Support/Gelass/Items"
           kill $PID || true
           cat /tmp/gelass.log
           cat "$HOME/Library/Application Support/Gelass/data.json"
