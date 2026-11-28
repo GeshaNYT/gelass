@@ -64,12 +64,6 @@ jobs:
           cat /tmp/gelass.log
           cat "$HOME/Library/Application Support/Gelass/data.json"
       - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: screen-macOS
-          path: /tmp/screen.png
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
         with:
           name: Gelass-macOS
           path: macos/dist/*.dmg
@@ -106,6 +100,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+          pattern: Gelass-*
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
