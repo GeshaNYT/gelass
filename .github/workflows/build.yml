@@ -49,8 +49,10 @@ jobs:
       - name: Check the program starts
         run: |
           python3 -m py_compile linux/gelass.py
-          export HOME=$(mktemp -d)
+          export HOME=$(mktemp -d) XDG_CONFIG_HOME= XDG_DATA_HOME=
+          unset XDG_CONFIG_HOME XDG_DATA_HOME
           timeout 10 xvfb-run -a dbus-run-session python3 linux/gelass.py --autostart || [ $? -eq 124 ]
+          find "$HOME" -name data.json
           test -f "$HOME/.config/gelass/data.json"
       - name: Build .deb
         run: ./linux/build-deb.sh
